@@ -1,0 +1,23 @@
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+build/
+*.snap
+*.iml
+.idea/
+.DS_Store
+
+# Secrets — NEVER commit
+.env
+*.keystore
+*.jks
+google-services.json
+GoogleService-Info.plist
+
+# Local backups made on the phone / dev machine
+backups/
+*.backup.json

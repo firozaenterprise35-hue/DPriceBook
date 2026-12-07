@@ -1,0 +1,54 @@
+name: firoza_pricebook
+description: "Firoza PriceBook — Firoza Enterprise (Konabari, Gazipur) mobile brand dealer price manager. DP / RP / MRP, CRUD, Import / Export, Supabase Auth + Postgres + backup, Effective Date, Notifications, Auto Backup, Offers, FCM Push, App Lock, Audit Log, Troyee Stock Link, Orders, Dues / Baki Hisab."
+publish_to: "none"
+version: 1.3.1+5
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+  flutter: ">=3.22.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # Supabase: Auth + Postgres + Realtime
+  supabase_flutter: ^2.8.0
+  flutter_dotenv: ^5.2.1
+  # State management (single choice, used everywhere)
+  provider: ^6.1.2
+  # Files: import / export / backup
+  file_picker: ^8.1.2
+  excel: ^4.0.6
+  csv: ^6.0.0
+  pdf: ^3.11.1
+  printing: ^5.13.2
+  share_plus: ^10.0.2
+  path_provider: ^2.1.3
+  path: ^1.9.0
+  # Offline cache
+  sqflite: ^2.3.3+1
+  # Utils
+  intl: ^0.19.0
+  url_launcher: ^6.3.0
+  # Supabase সংযোগ পরীক্ষা (Auth health endpoint)
+  http: ^1.2.0
+  # Notifications (local, on-device) + auto backup (background)
+  flutter_local_notifications: ^17.2.2
+  workmanager: ^0.5.2
+  # Phase 2: FCM push (safe init — app still runs without Firebase config)
+  firebase_core: ^3.8.0
+  firebase_messaging: ^15.1.0
+  # Phase 2: PIN + biometric app lock
+  local_auth: ^2.3.0
+  flutter_secure_storage: ^9.2.4
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - .env
+    - assets/template/
+    - assets/seed/
