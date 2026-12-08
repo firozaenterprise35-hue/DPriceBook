@@ -5,7 +5,25 @@
 -- ============================================================
 create extension if not exists "pgcrypto";
 
+-- ---------- profiles ----------
+create table if not exists public.profiles (
+  id uuid primary key references auth.users (id) on delete cascade,
+  name text not null default '',
+  phone text default '',
+  role text not null default 'retailer'
+    check (role in ('owner', 'manager', 'retailer')),
+  -- Auto backup (migration 004): 'daily' | 'weekly' | 'off'.
+  auto_backup_frequency text not null default 'weekly'
+    check (auto_backup_frequency in ('daily', 'weekly', 'off')),
+  last_auto_backup_at timestamptz,
+  created_at timestamptz not null default now()
+);
+
 -- ---------- Helper: current user's role (bypasses RLS, avoids recursion) ----------
+-- IMPORTANT: these functions MUST stay AFTER the profiles table above.
+-- SQL-language functions are checked when created, so defining
+-- app_role() before public.profiles exists fails the whole file with:
+--   ERROR 42P01: relation "public.profiles" does not exist.
 create or replace function public.app_role()
 returns text
 language sql
@@ -24,20 +42,6 @@ create or replace function public.is_manager_or_owner()
 returns boolean language sql security definer stable as $$
   select coalesce(public.app_role() in ('owner', 'manager'), false);
 $$;
-
--- ---------- profiles ----------
-create table if not exists public.profiles (
-  id uuid primary key references auth.users (id) on delete cascade,
-  name text not null default '',
-  phone text default '',
-  role text not null default 'retailer'
-    check (role in ('owner', 'manager', 'retailer')),
-  -- Auto backup (migration 004): 'daily' | 'weekly' | 'off'.
-  auto_backup_frequency text not null default 'weekly'
-    check (auto_backup_frequency in ('daily', 'weekly', 'off')),
-  last_auto_backup_at timestamptz,
-  created_at timestamptz not null default now()
-);
 
 -- ---------- brands ----------
 create table if not exists public.brands (
